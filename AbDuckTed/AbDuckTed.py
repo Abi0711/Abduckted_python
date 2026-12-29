@@ -302,6 +302,11 @@ def lose():
     
 #method that shows the title screen
 def intro():
+    buttons = (("Tutorial", tutorial), ("New Game", gameNew), ("Load Game", gameLoad))
+    button_width = 120
+    gap = 80
+    row_width = len(buttons) * button_width + (len(buttons) - 1) * gap
+
     intro = True
     while intro:
         for event in pygame.event.get():
@@ -321,10 +326,10 @@ def intro():
         text_rect.center = (330), (255)
         screen.blit(text_surface, text_rect)
         
-        #display button representing the different options the player can choose
-        Button("Tutorial", 100, 450, 120, 50, config.colours["brightYellow"], config.colours["yellow"], intro, tutorial)
-        Button("Load Game", 500, 450, 120, 50, config.colours["brightYellow"], config.colours["yellow"], intro, gameLoad)
-        Button("New Game", 300, 450, 120, 50, config.colours["brightYellow"], config.colours["yellow"], intro, gameNew)
+        start_x = (screen.get_width() - row_width) // 2
+        for index, (label, action) in enumerate(buttons):
+            x = start_x + index * (button_width + gap)
+            Button(label, x, 450, button_width, 50, config.colours["brightYellow"], config.colours["yellow"], intro, action)
 
         pygame.display.update()
 
